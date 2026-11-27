@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #171615;
+  --color-charcoal-soft: #24211F;
+  --color-cream: #F5F0E6;
+  --color-cream-muted: #D8D0C4;
+  --color-muted: #B9B2A8;
+  --color-muted-dark: #635D55;
+  --color-burgundy: #762B35;
+  --color-burgundy-hover: #8C3440;
+  --color-gold: #C69A63;
+  --color-gold-soft: #D7B485;
+
+  --font-display: "Alexandria", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #171615;
+    color: #F5F0E6;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: 0;
+  }
+}
+
+.hero-title {
+  font-size: clamp(2.4rem, 5.8vw, 4.75rem);
+  line-height: 1.22;
+  letter-spacing: 0;
+}
+
+.hero-subtitle {
+  font-size: clamp(1.35rem, 3vw, 2.4rem);
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  line-height: 1.32;
+  letter-spacing: 0;
+}
+
+@keyframes slowKenBurns {
+  0% {
+    transform: scale(1.01);
+  }
+  100% {
+    transform: scale(1.09);
+  }
+}
+
+.animate-ken-burns {
+  animation: slowKenBurns 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ken-burns {
+    animation: none;
+    transform: none;
+  }
+}
+
+
